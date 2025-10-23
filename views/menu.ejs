@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu</title>
+</head>
+<body>
+
+  <!-- nav -->
+  <%- include('./partials/nav') %>
+
+  <h1>Full Menu</h1>
+
+  <!-- everything encased in %'s comes from server.js -->
+  <h2>Mains</h2>
+  <ul>
+        <!-- .filter ; filters the array -->
+        <!-- i ; is the variable for the index in the aray we want-->
+        <!-- i.category ; we're filtering by category  -->
+        <!-- === 'mains' ; this category is called 'mains' -->
+        <!-- .forEach(item)=> categorize every item in this array with mains-->
+        <% menu.filter(i => i.category === 'mains').forEach(item => { %>
+
+            <li>
+                <!-- the name of the food item -->
+                <strong><%= item.name %></strong>
+
+                <!-- item price -->
+                $<%= item.price %>
+                <br>
+
+                <!-- item details -->
+                <div><%= item.details %></div>
+
+                <!-- item ratings -->
+                Rating:<%= item.rating %>/5
+                <br>
+                <br>
+
+            </li>
+        <% }) %>
+    </ul>
+
+    <!-- the same repeats to the for the other categories  -->
+    <h2>Sides</h2>
+    <ul>
+        <% menu.filter(i => i.category === 'sides').forEach(item => { %>
+
+            <li>
+                <strong><%= item.name %></strong>
+
+                $<%= item.price %>
+                <br>
+
+                <div><%= item.details %></div>
+
+                Rating:<%= item.rating %>/5
+                <br>
+                <br>
+
+            </li>
+
+        <% }) %>
+    </ul>
+
+    <h2>Desserts</h2>
+    <ul>
+        <% menu.filter(i => i.category === 'desserts').forEach(item => { %>
+
+            <li>
+                <strong><%= item.name %></strong>
+
+                    $<%= item.price %>
+                    <br>
+
+                    <div><%= item.details %></div>
+
+                    Rating:<%= item.rating %>/5
+                    <br>
+                    <br>
+            </li>
+
+        <% }) %>
+    </ul>
+
+
+</body>
+</html>
+

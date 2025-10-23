@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Categories</title>
+</head>
+
+
+<!-- this whole page is making each page for the nav -->
+
+<body>
+  <!-- nav -->
+  <%- include('./partials/nav') %>
+
+  
+  <!-- category ; this is the variable we're using for the header -->
+  <!-- chartAt(0) ; this looks at string like an array and (0) is the position in the string, like an array they start at 0-->
+  <!-- toUpperCase ; turns to uppercase-->
+  <!-- slice ; it works on strings and arrays, in this case it "slices" at the index point 1 of the string -->
+  <!-- the sliced section will return lowercase, the + sign combines the uppercase letter and the rest of the lowercase string into one string -->
+   
+  <h1><%= category.charAt(0).toUpperCase() + category.slice(1) %></h1> <!-- this line make the headers flexible and makes it so it's format is always 'First letter is Uppercase + everthing after the first letter it lowercase'-->
+  <ul>
+        <!--  -->
+        <% menuItems.forEach(item => { %>
+            <li>
+                <strong><%= item.name %></strong>
+
+                $<%= item.price %>
+                <br>
+
+                <div><%= item.details %></div>
+                
+                Rating:<%= item.rating %>/5
+                <br>
+                <br>
+            </li>
+        <% }) %>
+  </ul>
+</body>
+</html>
